@@ -1,0 +1,17 @@
+{
+  "name": "loka",
+  "version": "1.0.0",
+  "description": "LOKA — Lingkar Obrolan, Kolaborasi & Aksi. Dunia pixel online untuk nongkrong, ngobrol, dan menjalankan misi bareng teman.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "license": "MIT"
+}
