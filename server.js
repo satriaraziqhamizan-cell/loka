@@ -6,21 +6,8 @@ const express = require('express');
 const { Server } = require('socket.io');
 
 const PORT = process.env.PORT || 3000;
-const T = 16, MW = 48, MH = 36;
-
-// Zona harus sama dengan yang ada di public/index.html
-const ZONES = [
-  { id: 'kafe', x0: 5, y0: 4, x1: 14, y1: 10 },
-  { id: 'rapat', x0: 33, y0: 4, x1: 42, y1: 10 },
-  { id: 'perpus', x0: 33, y0: 24, x1: 42, y1: 31 },
-  { id: 'alun', x0: 19, y0: 13, x1: 29, y1: 21 },
-  { id: 'danau', x0: 2, y0: 20, x1: 17, y1: 33 },
-];
-const zoneAt = (x, y) => {
-  const tx = Math.floor(x / T), ty = Math.floor((y - 3) / T);
-  for (const z of ZONES) if (tx >= z.x0 && tx <= z.x1 && ty >= z.y0 && ty <= z.y1) return z.id;
-  return 'luar';
-};
+// Ukuran peta dan zona diambil dari file yang sama dengan game
+const { T, MW, MH, zoneAt } = require('./public/shared.js');
 
 // Batas pilihan karakter: kulit, warna rambut, gaya rambut, baju, celana
 const LOOK_MAX = [4, 7, 4, 8, 4];
